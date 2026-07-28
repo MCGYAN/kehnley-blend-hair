@@ -1,16 +1,16 @@
 {
-  "name": "hair-reigns-gh",
+  "name": "kehney-blend-hair",
   "version": "1.0.0",
-  "description": "Hair Reigns GH, premium wigs and hair services in Ghana",
-  "author": "Hair Reigns GH",
+  "description": "Kehney Blend Hair, affordable wigs, blend units and caps in Accra",
+  "author": "Kehney Blend Hair",
   "license": "MIT",
-  "homepage": "https://hairreignsgh.com",
+  "homepage": "https://kehneyblendhair.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git"
+    "url": "https://github.com/MCGYAN/kehnley-blend-hair.git"
   },
   "bugs": {
-    "url": "https://github.com/YOUR_USERNAME/YOUR_REPO_NAME/issues"
+    "url": "https://github.com/MCGYAN/kehnley-blend-hair/issues"
   },
   "keywords": ["ecommerce", "nextjs", "supabase", "storefront"],
   "private": true,

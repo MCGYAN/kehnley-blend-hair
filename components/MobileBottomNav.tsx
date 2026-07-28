@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home', iconActive: 'ri-home-5-fill', iconInactive: 'ri-home-5-line' },
-  { href: '/shop', label: 'Shop', iconActive: 'ri-store-3-fill', iconInactive: 'ri-store-3-line' },
+  { href: '/shop', label: 'Look', iconActive: 'ri-store-3-fill', iconInactive: 'ri-store-3-line' },
   {
     href: '/cart',
     label: 'Cart',

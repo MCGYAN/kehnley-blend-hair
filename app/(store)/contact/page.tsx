@@ -5,7 +5,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_SECONDARY_DISPLAY,
   BUSINESS_ADDRESS,
   WHATSAPP_URL,
 } from '@/lib/site-brand';
@@ -103,8 +102,8 @@ export default function ContactPage() {
   const contactAddress = getSetting('contact_address') || BUSINESS_ADDRESS;
 
   const heroTitle = pageContent?.title || `Contact ${SITE_NAME}`;
-  const heroSubtitle = pageContent?.subtitle || 'Order wigs, book fixing or ask about custom units, we reply fast on WhatsApp.';
-  const heroContent = pageContent?.content || 'Call, WhatsApp or send a message. We are here to help you find your perfect crown.';
+  const heroSubtitle = pageContent?.subtitle || 'WhatsApp us to order or ask a question.';
+  const heroContent = pageContent?.content || 'Order, ask about sizes, or visit Lapaz. We reply fast.';
 
   const waLink = WHATSAPP_URL;
   const telLink = `tel:${CONTACT_PHONE}`;
@@ -115,7 +114,7 @@ export default function ContactPage() {
       title: 'Call Us',
       value: contactPhone,
       link: telLink,
-      description: `Also: ${CONTACT_PHONE_SECONDARY_DISPLAY}`,
+      description: 'Same number for WhatsApp orders',
     },
     {
       icon: 'ri-mail-line',
@@ -129,33 +128,33 @@ export default function ContactPage() {
       title: 'WhatsApp',
       value: contactWhatsapp,
       link: waLink,
-      description: 'Chat with us instantly'
+      description: 'Fastest way to order & pay on delivery'
     },
     {
       icon: 'ri-map-pin-line',
       title: 'Visit Us',
       value: contactAddress,
-      link: 'https://maps.google.com',
-      description: 'Ghana, nationwide delivery'
+      link: 'https://maps.google.com/?q=Lapaz+Nii+Boi+Junction+Accra',
+      description: 'Confirm location before visiting'
     }
   ];
 
   const faqs = [
     {
       question: 'How do I place an order?',
-      answer: `Call ${CONTACT_PHONE_DISPLAY}, WhatsApp us, or add items to your cart and checkout. For custom wigs and services, message us first so we can confirm details.`,
+      answer: `WhatsApp ${CONTACT_PHONE_DISPLAY} with the style you want, or shop online and checkout. Most customers order on WhatsApp.`,
     },
     {
-      question: 'What are your delivery times?',
-      answer: 'Standard delivery takes 2-5 business days across Ghana. Every wig is packed with care so your unit arrives in perfect condition.',
+      question: 'Do you offer pay on delivery?',
+      answer: 'Often yes for Accra orders. Ask on WhatsApp when you place your order so we can confirm for your area.',
     },
     {
-      question: 'Do you offer wig fixing and revamps?',
-      answer: 'Yes, we offer professional wig fixing, machine wig-making and revamp services. Book via WhatsApp to confirm availability and pricing.',
+      question: 'Where is the shop?',
+      answer: 'Lapaz, Nii Boi Junction, opposite M & Bee School / near St. Paul Driving Academy, Accra. Older posts mention Mamobi Market, so confirm the current branch before visiting.',
     },
     {
-      question: 'What payment methods do you accept?',
-      answer: 'We accept Mobile Money, bank transfer and card payments online. For custom orders, we may request a deposit, details shared on WhatsApp.',
+      question: 'What do you sell?',
+      answer: 'Affordable ready-made wigs, blend-hair units, closures, frontals, bundles and wig caps.',
     },
   ];
 
@@ -164,7 +163,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get In Touch"
         title={`Contact ${SITE_NAME}`}
-        subtitle="Order wigs, book fixing or ask about custom units, we reply fast on WhatsApp."
+        subtitle="WhatsApp us to order or ask a question."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

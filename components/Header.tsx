@@ -11,10 +11,9 @@ import { useCMS } from '@/context/CMSContext';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Shop', href: '/shop' },
-  { label: 'Categories', href: '/categories' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'The Look', href: '/shop' },
+  { label: 'Our Story', href: '/about' },
+  { label: 'Visit', href: '/contact' },
 ];
 
 export default function Header() {
@@ -228,7 +227,7 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Try dresses, tops, sets..."
+                  placeholder="Search wigs, units, caps…"
                   className="boutique-input pr-14 text-base"
                   autoFocus
                 />

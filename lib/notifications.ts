@@ -7,9 +7,9 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'support@example.com';
 const EMAIL_FROM = process.env.EMAIL_FROM || 'Storefront <support@example.com>';
 const BRAND = {
     name: process.env.NEXT_PUBLIC_SITE_NAME || 'YOUR_APP_TITLE',
-    color: '#2563eb',
-    colorLight: '#eff6ff',
-    colorDark: '#1e3a5f',
+    color: '#FF2D8A',
+    colorLight: '#FFF0F6',
+    colorDark: '#C2185B',
     url: (process.env.NEXT_PUBLIC_APP_URL || 'https://yourdomain.com').replace(/\/+$/, ''),
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || 'YOUR_PHONE_NUMBER',
 };

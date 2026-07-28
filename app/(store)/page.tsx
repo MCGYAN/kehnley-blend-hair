@@ -2,136 +2,183 @@
 
 import {
   SITE_NAME,
+  SITE_TAGLINE,
   HERO_HEADLINE,
   HERO_SUBHEADLINE,
-  HERO_SLIDES,
+  HERO_IMAGE_PATH,
   FEATURED_BENEFITS,
   CUSTOMER_REVIEWS,
   ABOUT_HEADLINE,
   ABOUT_BODY,
+  WHATSAPP_URL,
+  CONTACT_PHONE_DISPLAY,
+  BUSINESS_ADDRESS,
+  SOCIAL_INSTAGRAM,
+  SHOP_CATEGORIES,
 } from '@/lib/site-brand';
-import { MOCK_SHOP_CATEGORIES, MOCK_FEATURED_PRODUCTS } from '@/lib/mock-catalog';
+import { MOCK_FEATURED_PRODUCTS } from '@/lib/mock-catalog';
 import Link from 'next/link';
-import HeroImageSlider from '@/components/HeroImageSlider';
-import MockCategoryCard from '@/components/MockCategoryCard';
 import MockProductCard from '@/components/MockProductCard';
 import AnimatedSection, { AnimatedGrid } from '@/components/AnimatedSection';
 import NewsletterSection from '@/components/NewsletterSection';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
+const LOOKBOOK = MOCK_FEATURED_PRODUCTS.slice(0, 4);
+
 export default function Home() {
   usePageTitle('');
 
   return (
-    <main className="min-h-screen bg-brand-cream">
-      {/* SECTION 1 HERO */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-brand-cream">
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-cream via-brand-latte to-brand-champagne/40" />
-        <div className="absolute top-1/4 -left-20 w-72 h-72 rounded-full bg-brand-rose/8 blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 -right-16 w-96 h-96 rounded-full bg-brand-sage/25 blur-3xl animate-float animate-delay-300" />
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
-          <span className="font-serif text-[14vw] text-brand-rose/[0.06] whitespace-nowrap tracking-tight">REIGN</span>
+    <main className="min-h-screen bg-brand-cream overflow-x-hidden">
+      {/* Hero */}
+      <section className="relative min-h-[78svh] sm:min-h-[88svh] md:min-h-[100svh] flex items-end overflow-hidden">
+        <div className="absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={HERO_IMAGE_PATH}
+            alt=""
+            className="h-full w-full object-cover object-[center_18%]"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-plum/65 via-brand-plum/25 to-brand-plum/10" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <AnimatedSection>
-              <p className="text-[10px] font-semibold tracking-[0.32em] uppercase text-brand-plum/45 mb-5 flex items-center gap-3">
-                <span className="h-px w-8 bg-brand-plum/25" />
-                {SITE_NAME}
-              </p>
-              <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] text-brand-plum leading-[1.02] mb-6">
-                {HERO_HEADLINE}
-              </h1>
-              <p className="text-brand-plum/75 text-lg md:text-xl max-w-lg mb-10 leading-relaxed font-light">
-                {HERO_SUBHEADLINE}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/shop" className="boutique-btn-primary">
-                  Shop wigs & hair
-                </Link>
-                <Link href="#shop-by-category" className="boutique-btn-secondary">
-                  Browse collections
-                </Link>
-              </div>
-            </AnimatedSection>
-
-            <AnimatedSection delay={150}>
-              <div className="relative md:p-4 md:glass-card md:rounded-[2rem] md:shadow-boutique-lg">
-                <HeroImageSlider slides={HERO_SLIDES} />
-              </div>
-            </AnimatedSection>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2, TRUST STRIP (tablet & desktop only) */}
-      <section className="hidden md:block py-10 md:py-14 bg-brand-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl glass-frosted overflow-hidden">
-            <div
-              className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-rose/30 to-transparent"
-              aria-hidden
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand-rose/10">
-              {FEATURED_BENEFITS.map((benefit, i) => (
-                <div
-                  key={benefit.title}
-                  className="group relative px-6 py-8 md:px-8 md:py-10 text-center"
-                >
-                  <span
-                    className={`block font-serif text-2xl md:text-3xl tabular-nums mb-3 transition-colors duration-300 ${
-                      i === 0 ? 'text-brand-rose/40 group-hover:text-brand-rose' : 'text-brand-rose/15 group-hover:text-brand-rose/35'
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="block w-6 h-px bg-brand-rose/25 mx-auto mb-4 group-hover:w-10 group-hover:bg-brand-rose/50 transition-all duration-300" />
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-plum/45 mb-2">
-                    {benefit.label}
-                  </p>
-                  <p className="font-serif text-base md:text-lg text-brand-plum leading-snug">
-                    {benefit.title}
-                  </p>
-                </div>
-              ))}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16 md:pb-24 pt-28 sm:pt-32">
+          <AnimatedSection>
+            <p className="font-serif text-xl sm:text-3xl md:text-4xl text-white mb-2 sm:mb-3">
+              {SITE_NAME}
+            </p>
+            <p className="text-xs sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.28em] uppercase text-white/85 mb-4 sm:mb-6">
+              {SITE_TAGLINE}
+            </p>
+            <h1 className="font-serif text-[1.85rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-3xl mb-4 sm:mb-5">
+              {HERO_HEADLINE}
+            </h1>
+            <p className="text-white/90 text-base sm:text-lg md:text-xl max-w-xl mb-7 sm:mb-10 leading-relaxed">
+              {HERO_SUBHEADLINE}
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="boutique-btn-primary !w-full sm:!w-auto !justify-center !bg-white !text-brand-rose hover:!bg-brand-latte"
+              >
+                <i className="ri-whatsapp-line text-lg" />
+                WhatsApp us
+              </a>
+              <Link
+                href="#the-look"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm tracking-wide border border-white/55 text-white hover:bg-white/15 transition-all duration-300"
+              >
+                See the looks
+              </Link>
             </div>
-          </div>
+          </AnimatedSection>
         </div>
       </section>
 
-      {/* SECTION 3, SHOP BY CATEGORY */}
-      <section id="shop-by-category" className="py-16 md:py-24 bg-brand-cream scroll-mt-24">
+      {/* Why Kehney */}
+      <section className="py-12 sm:py-16 md:py-20 bg-brand-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center mb-12 md:mb-16">
-            <span className="boutique-section-eyebrow">Explore</span>
-            <h2 className="boutique-section-title mb-3">Shop By Category</h2>
-            <p className="text-brand-plum/70">Wigs, closures, frontals and services, find your perfect crown.</p>
-          </AnimatedSection>
-          <AnimatedGrid className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-            {MOCK_SHOP_CATEGORIES.map((cat, i) => (
-              <MockCategoryCard
-                key={cat.id}
-                label={cat.label}
-                href={cat.href}
-                image={cat.image}
-                index={i}
-              />
+          <AnimatedGrid className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10">
+            {FEATURED_BENEFITS.map((benefit, i) => (
+              <div key={benefit.title} className="text-left">
+                <span className="font-serif text-2xl sm:text-3xl text-brand-rose/40 tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="block w-8 h-px bg-brand-rose/30 mt-2 sm:mt-3 mb-3 sm:mb-4" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-plum/45 mb-1.5">
+                  {benefit.label}
+                </p>
+                <p className="font-serif text-base sm:text-xl text-brand-plum leading-snug">{benefit.title}</p>
+              </div>
             ))}
           </AnimatedGrid>
         </div>
       </section>
 
-      {/* SECTION 4, FEATURED PRODUCTS */}
-      <section id="featured-products" className="py-16 md:py-24 bg-white/60 scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center mb-12 md:mb-16">
-            <span className="boutique-section-eyebrow">Featured</span>
-            <h2 className="boutique-section-title mb-3">Featured Products</h2>
-            <p className="text-brand-plum/70">Handpicked wigs, units and services our customers love.</p>
+      {/* About teaser */}
+      <section id="the-feeling" className="py-14 sm:py-20 md:py-28 bg-brand-latte/70 scroll-mt-24">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <AnimatedSection>
+            <span className="boutique-section-eyebrow">About us</span>
+            <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-brand-plum mb-4 sm:mb-6 leading-tight">
+              {ABOUT_HEADLINE}
+            </h2>
+            <p className="text-brand-plum/75 text-base sm:text-lg md:text-xl leading-relaxed mb-8 sm:mb-10">
+              {ABOUT_BODY}
+            </p>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 text-brand-rose font-semibold tracking-wide"
+            >
+              Read our story <i className="ri-arrow-right-line" />
+            </Link>
           </AnimatedSection>
-          <AnimatedGrid className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6 md:gap-8">
-            {MOCK_FEATURED_PRODUCTS.map((product) => (
+        </div>
+      </section>
+
+      {/* Collections */}
+      <section id="the-look" className="py-14 sm:py-20 md:py-28 bg-brand-cream scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="max-w-2xl mb-8 sm:mb-14 md:mb-16">
+            <span className="boutique-section-eyebrow">Collections</span>
+            <h2 className="boutique-section-title mb-3 sm:mb-4">What we sell</h2>
+            <p className="text-brand-plum/70 text-base sm:text-lg leading-relaxed">
+              Ready-made wigs, closures, frontals, bundles and caps for everyday Accra wear.
+            </p>
+          </AnimatedSection>
+
+          <AnimatedGrid className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-6 md:gap-8">
+            {SHOP_CATEGORIES.map((cat, i) => (
+              <Link
+                key={cat.href}
+                href={cat.href}
+                className="group relative overflow-hidden rounded-2xl sm:rounded-[1.75rem] min-h-[140px] sm:min-h-[220px] md:min-h-[260px] bg-brand-latte border border-brand-rose/10 active:scale-[0.99] transition-transform"
+              >
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${
+                    i % 2 === 0
+                      ? 'from-brand-rose/20 via-brand-latte to-brand-champagne'
+                      : 'from-brand-champagne via-white to-brand-rose/15'
+                  }`}
+                />
+                <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-8 md:p-10">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-rose mb-1.5 sm:mb-2">
+                    Collection
+                  </p>
+                  <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-brand-plum mb-2 sm:mb-3">
+                    {cat.label}
+                  </h3>
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-plum/70">
+                    Browse <i className="ri-arrow-right-line" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </AnimatedGrid>
+        </div>
+      </section>
+
+      {/* Favorites */}
+      <section className="py-14 sm:py-20 md:py-28 bg-white/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="flex flex-col gap-4 sm:gap-6 mb-8 sm:mb-12 md:mb-16 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-xl">
+              <span className="boutique-section-eyebrow">Favorites</span>
+              <h2 className="boutique-section-title mb-2 sm:mb-3">Popular right now</h2>
+              <p className="text-brand-plum/70 text-sm sm:text-base leading-relaxed">
+                A few looks customers ask for most. Message us on WhatsApp to order.
+              </p>
+            </div>
+            <Link href="/shop" className="boutique-btn-secondary shrink-0 !w-full sm:!w-auto !justify-center">
+              See all products
+            </Link>
+          </AnimatedSection>
+
+          <AnimatedGrid className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-8">
+            {LOOKBOOK.map((product) => (
               <MockProductCard
                 key={product.id}
                 slug={product.slug}
@@ -144,60 +191,82 @@ export default function Home() {
               />
             ))}
           </AnimatedGrid>
-          <div className="text-center mt-12">
-            <Link href="/shop" className="boutique-btn-secondary">
-              View all wigs & hair
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* SECTION 5, CUSTOMER REVIEWS */}
-      <section className="py-16 md:py-24 bg-white">
+      {/* Reviews */}
+      <section className="py-14 sm:py-20 md:py-28 bg-brand-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center mb-12 md:mb-16">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-brand-plum mb-3">
-              Queens Who Wear Their Crown
+          <AnimatedSection className="text-center mb-8 sm:mb-14">
+            <span className="boutique-section-eyebrow">Reviews</span>
+            <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-brand-plum">
+              What customers say
             </h2>
           </AnimatedSection>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             {CUSTOMER_REVIEWS.map((review, i) => (
-              <div
-                key={i}
-                className="glass-card rounded-2xl p-6 md:p-8 boutique-card-hover"
-              >
-                <div className="flex gap-0.5 text-brand-plum/30 mb-4">
-                  {[...Array(review.rating)].map((_, j) => (
-                    <i key={j} className="ri-star-fill text-sm text-brand-rose/70" />
-                  ))}
-                </div>
-                <p className="text-brand-plum/90 text-sm md:text-base leading-relaxed">&ldquo;{review.text}&rdquo;</p>
-              </div>
+              <AnimatedSection key={i} delay={i * 60}>
+                <blockquote className="h-full border-l-2 border-brand-rose/40 pl-4 sm:pl-6 md:pl-8 py-1">
+                  <p className="font-serif text-lg sm:text-xl md:text-2xl text-brand-plum leading-relaxed mb-3 sm:mb-4">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                  <div className="flex gap-0.5 text-brand-rose/70">
+                    {[...Array(review.rating)].map((_, j) => (
+                      <i key={j} className="ri-star-fill text-sm" />
+                    ))}
+                  </div>
+                </blockquote>
+              </AnimatedSection>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 6, ABOUT */}
-      <section className="py-16 md:py-24 bg-brand-latte/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      {/* WhatsApp CTA */}
+      <section className="relative py-14 sm:py-20 md:py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-rose via-brand-burgundy to-brand-rose" />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center text-white">
           <AnimatedSection>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-brand-plum mb-6">{ABOUT_HEADLINE}</h2>
-            <p className="text-brand-plum/80 text-lg leading-relaxed">{ABOUT_BODY}</p>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 mt-8 text-brand-plum font-semibold hover:text-brand-rose transition-colors"
-            >
-              Learn more <i className="ri-arrow-right-line" />
-            </Link>
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/80 mb-3 sm:mb-4">
+              Order today
+            </p>
+            <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl mb-4 sm:mb-5 leading-tight">
+              Ready to order? WhatsApp us.
+            </h2>
+            <p className="text-white/90 text-base sm:text-lg mb-2 sm:mb-3 leading-relaxed max-w-xl mx-auto">
+              Call or WhatsApp {CONTACT_PHONE_DISPLAY}. Ask about pay on delivery in Accra.
+            </p>
+            <p className="text-white/75 text-xs sm:text-sm mb-8 sm:mb-10 px-1 leading-relaxed">
+              {BUSINESS_ADDRESS}
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 sm:justify-center">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm bg-white text-brand-rose shadow-boutique hover:bg-brand-latte transition-all"
+              >
+                <i className="ri-whatsapp-line text-lg" />
+                Order on WhatsApp
+              </a>
+              <a
+                href={SOCIAL_INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm border border-white/50 text-white hover:bg-white/15 transition-all"
+              >
+                <i className="ri-instagram-line text-lg" />
+                @wigcapwholesaler
+              </a>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* SECTION 7, NEWSLETTER */}
-      <section className="py-16 md:py-20 bg-brand-cream">
+      {/* Newsletter */}
+      <section className="py-12 sm:py-16 md:py-20 bg-brand-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="glass-frosted rounded-3xl p-8 md:p-12">
+          <div className="rounded-2xl sm:rounded-[2rem] border border-brand-rose/15 bg-white/70 px-4 py-8 sm:px-8 sm:py-10 md:px-12 md:py-14">
             <NewsletterSection />
           </div>
         </div>

@@ -27,10 +27,9 @@ export default function Footer() {
 
   const shopLinks = [
     { label: 'Home', href: '/' },
-    { label: 'Shop All', href: '/shop' },
-    { label: 'Categories', href: '/categories' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'The Look', href: '/shop' },
+    { label: 'Our Story', href: '/about' },
+    { label: 'Visit', href: '/contact' },
   ];
 
   const socialLinks = [
@@ -68,7 +67,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-rose mb-4">Shop</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-rose mb-4">Explore</p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-3">
               {shopLinks.map((link) => (
                 <Link
@@ -83,7 +82,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-rose mb-4">Categories</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-rose mb-4">The Edit</p>
             <div className="flex flex-wrap gap-2">
               {SHOP_CATEGORIES.map((cat) => (
                 <Link

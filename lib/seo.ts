@@ -7,17 +7,17 @@ import {
 } from '@/lib/site-brand';
 import type { Metadata } from 'next';
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://hairreignsgh.com';
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://kehneyblendhair.com';
 
 export const SEO_KEYWORDS = [
-  'human hair wigs Ghana',
-  'lace front wigs Ghana',
-  'closure units Ghana',
-  'frontal units Ghana',
-  'custom wigs Ghana',
-  'wig fixing Ghana',
-  'wig revamp Ghana',
-  'Hair Reigns GH',
+  'Kehney Blend Hair',
+  'affordable wigs Accra',
+  'blend hair Ghana',
+  'wig caps Accra',
+  'closures frontals Accra',
+  'ready-made wigs Ghana',
+  'Lapaz wigs',
+  'wigcapwholesaler',
   BUSINESS_CITY,
   BUSINESS_COUNTRY,
 ].filter(Boolean);
@@ -66,32 +66,32 @@ export function buildPageMetadata({
 export const pageSeoTemplates = {
   home: () =>
     buildPageMetadata({
-      title: `${SITE_NAME} | Premium Wigs & Hair Services in Ghana`,
+      title: `${SITE_NAME} | Affordable Wigs in Accra`,
       description: SITE_DESCRIPTION,
       path: '/',
     }),
   shop: () =>
     buildPageMetadata({
       title: `Shop Wigs & Hair | ${SITE_NAME}`,
-      description: `Browse human-hair wigs, closures, frontals and services at ${SITE_NAME}. Order via WhatsApp.`,
+      description: `Browse ready-made wigs, blend units, closures, frontals, bundles and caps at ${SITE_NAME}. Order via WhatsApp.`,
       path: '/shop',
     }),
   categories: () =>
     buildPageMetadata({
-      title: `Categories | ${SITE_NAME}`,
-      description: `Shop ready-made wigs, closure units, frontal units and custom services at ${SITE_NAME}.`,
+      title: `Collections | ${SITE_NAME}`,
+      description: `Shop ready-made wigs, closures, frontals, bundles and wig caps at ${SITE_NAME}.`,
       path: '/categories',
     }),
   about: () =>
     buildPageMetadata({
       title: `About | ${SITE_NAME}`,
-      description: `Meet ${SITE_NAME}, Ghana's destination for premium wigs, closures, frontals and expert hair services.`,
+      description: `About ${SITE_NAME}. Affordable wigs and blend hair from Lapaz, Accra.`,
       path: '/about',
     }),
   contact: () =>
     buildPageMetadata({
       title: `Contact | ${SITE_NAME}`,
-      description: `Call or WhatsApp ${SITE_NAME} to order wigs, book fixing or ask about custom units.`,
+      description: `WhatsApp ${SITE_NAME} to order, ask about sizes, or visit our Lapaz shop.`,
       path: '/contact',
     }),
 };

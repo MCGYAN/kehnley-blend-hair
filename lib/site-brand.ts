@@ -1,34 +1,35 @@
 /**
- * Hair Reigns GH, brand identity & site copy
+ * Kehney Blend Hair brand identity and site copy
  */
 
-export const SITE_NAME = 'Hair Reigns GH';
-export const SITE_SHORT_NAME = 'Hair Reigns';
+export const SITE_NAME = 'Kehney Blend Hair';
+export const SITE_SHORT_NAME = 'Kehney Blend';
 export const SITE_DESCRIPTION =
-  'Premium human-hair wigs, closures & frontals in Ghana, plus expert wig fixing, custom builds and revamps. Look stunning. Feel unstoppable.';
-export const SITE_TAGLINE = 'Wear Your Crown.';
-export const SITE_HERO_TAGLINE = 'Where Every Strand Makes You Reign.';
-export const SITE_LOCATION_TAGLINE = 'Ghana';
+  'Affordable ready-made wigs, blend units, closures, frontals, bundles and wig caps in Accra. Order on WhatsApp.';
+export const SITE_TAGLINE = 'Quality blend hair. Fair prices.';
+export const SITE_HERO_TAGLINE = 'Wigs and units Accra girls actually wear.';
+export const SITE_LOCATION_TAGLINE = 'Lapaz, Accra';
 
-export const HERO_HEADLINE = 'Wear Your Crown With Confidence.';
+export const HERO_HEADLINE = 'Hair that looks good and fits your budget.';
 export const HERO_SUBHEADLINE =
-  'Ready-made human-hair wigs, closure & frontal units, and custom-made crowns, plus fixing, machine wig-making and revamp services that bring your look back to life.';
+  'Ready-made wigs, blend units, closures, frontals, bundles and caps. Message us on WhatsApp and we will help you pick.';
 
-export const SITE_URL = 'https://hairreignsgh.com';
-export const CONTACT_EMAIL = 'hairreignsgh@gmail.com';
-export const CONTACT_PHONE = '0203659949';
-export const CONTACT_PHONE_DISPLAY = '020 365 9949';
-export const CONTACT_PHONE_SECONDARY = '0557758875';
-export const CONTACT_PHONE_SECONDARY_DISPLAY = '055 775 8875';
-export const WHATSAPP_URL = 'https://wa.me/233203659949';
-export const BUSINESS_ADDRESS = 'Ghana, nationwide delivery available';
-export const BUSINESS_CITY = 'Ghana';
+export const SITE_URL = 'https://kehneyblendhair.com';
+export const CONTACT_EMAIL = 'hello@kehneyblendhair.com';
+export const CONTACT_PHONE = '0533870959';
+export const CONTACT_PHONE_DISPLAY = '053 387 0959';
+export const CONTACT_PHONE_SECONDARY = '';
+export const CONTACT_PHONE_SECONDARY_DISPLAY = '';
+export const WHATSAPP_URL = 'https://wa.me/233533870959';
+export const BUSINESS_ADDRESS =
+  'Lapaz, Nii Boi Junction (opp. M & Bee School / near St. Paul Driving Academy), Accra';
+export const BUSINESS_CITY = 'Accra';
 export const BUSINESS_COUNTRY = 'Ghana';
 
-export const LOGO_VERSION = '4';
-export const LOGO_PATH = `/logo.png?v=${LOGO_VERSION}`;
-export const HEADER_LOGO_PATH = `/logo-header.png?v=${LOGO_VERSION}`;
-export const FOOTER_LOGO_PATH = `/logo-footer.png?v=${LOGO_VERSION}`;
+export const LOGO_VERSION = '10';
+export const LOGO_PATH = `/kehney-logo.png?v=${LOGO_VERSION}`;
+export const HEADER_LOGO_PATH = `/kehney-logo.png?v=${LOGO_VERSION}`;
+export const FOOTER_LOGO_PATH = `/kehney-logo.png?v=${LOGO_VERSION}`;
 
 export function resolveSiteLogo(cmsValue?: string | null): string {
   const v = (cmsValue ?? '').trim().toLowerCase();
@@ -37,54 +38,67 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '3';
+export const HERO_IMAGE_VERSION = '1';
 export const HERO_IMAGE_PATH = `/hero.jpg?v=${HERO_IMAGE_VERSION}`;
 
 export const HERO_SLIDES = [
   {
     src: `/hero.jpg?v=${HERO_IMAGE_VERSION}`,
-    alt: 'Woman wearing a premium human-hair wig from Hair Reigns GH',
+    alt: 'Kehney Blend Hair wig style',
   },
 ] as const;
 
-export const SOCIAL_INSTAGRAM = 'https://instagram.com/hair_reigns_gh';
-export const SOCIAL_FACEBOOK = 'https://www.facebook.com/HairReignsGH';
+export const SOCIAL_INSTAGRAM = 'https://instagram.com/wigcapwholesaler';
+export const SOCIAL_FACEBOOK = '';
 export const SOCIAL_TIKTOK = '';
 export const SOCIAL_SNAPCHAT = '';
 
-export const DEFAULT_PRODUCT_BRAND = 'Hair Reigns GH';
-export const CATALOG_PDF_PREFIX = 'hair-reigns-gh-catalog';
+export const DEFAULT_PRODUCT_BRAND = 'Kehney Blend Hair';
+export const CATALOG_PDF_PREFIX = 'kehney-blend-hair-catalog';
 
 export const FEATURED_BENEFITS = [
-  { label: 'Premium', title: '100% Human Hair Quality' },
-  { label: 'Expert', title: 'Wig Fixing & Custom Builds' },
-  { label: 'Nationwide', title: 'Delivery Across Ghana' },
-  { label: 'Trusted', title: 'Order via Call or WhatsApp' },
+  { label: 'Quality', title: 'Soft blend that looks natural' },
+  { label: 'Price', title: 'Affordable Accra rates' },
+  { label: 'Order', title: 'WhatsApp. Fast replies.' },
+  { label: 'Community', title: '24K+ on Instagram' },
 ] as const;
 
 export const SHOP_CATEGORIES = [
   { label: 'Ready-Made Wigs', href: '/shop?category=ready-made-wigs' },
-  { label: 'Closure Units', href: '/shop?category=closure-units' },
-  { label: 'Frontal Units', href: '/shop?category=frontal-units' },
-  { label: 'Custom & Services', href: '/shop?category=custom-and-services' },
+  { label: 'Closures & Frontals', href: '/shop?category=closures-frontals' },
+  { label: 'Bundles & Caps', href: '/shop?category=bundles-caps' },
+  { label: 'New Drops', href: '/shop?category=new-arrivals' },
 ] as const;
 
 export const CUSTOMER_REVIEWS = [
-  { text: 'The wig looked exactly like the photos, soft, full, and so natural. I felt like a queen.', rating: 5 },
-  { text: 'They fixed my old wig and it came back looking brand new. Worth every cedi.', rating: 5 },
-  { text: 'Fast response on WhatsApp and my custom unit fits perfectly. Already ordered again.', rating: 5 },
-  { text: 'Best hair plug in Ghana. Quality is real and the install was flawless.', rating: 5 },
+  {
+    text: 'The wig was soft and full. Looked like the photos. I wore it the same day.',
+    rating: 5,
+  },
+  {
+    text: 'WhatsApp reply was quick. Paid on delivery. No stress.',
+    rating: 5,
+  },
+  {
+    text: 'Good blend for the price. I have already told my friends.',
+    rating: 5,
+  },
+  {
+    text: 'Went to Lapaz, got help picking a unit, left happy.',
+    rating: 5,
+  },
 ] as const;
 
-export const ABOUT_HEADLINE = 'Your Crown Deserves to Reign';
+export const ABOUT_HEADLINE = 'Hair you can wear every day';
 export const ABOUT_BODY =
-  'Hair Reigns GH is a Ghanaian wig and hair brand built for women who want to look stunning without the stress. We sell ready-made human-hair wigs, closure units, frontal units and custom-made wigs, and we back every sale with expert wig fixing, machine wig-making and revamp services. When you shop with us, you are not just buying hair. You are investing in confidence.';
+  'Kehney Blend Hair sells affordable ready-made wigs, blend units, closures, frontals, bundles and wig caps from Lapaz, Accra. Order on WhatsApp, ask about pay on delivery, or visit the shop.';
 
+/** Hot pink brand. Soft rose ink instead of hard black. */
 export const BRAND_COLORS = {
-  pink: '#E3187D',
-  softRose: '#F2A0C4',
-  ink: '#6B5560',
-  blush: '#FFF0F7',
-  cream: '#FFF8FB',
+  pink: '#FF2D8A',
+  softPink: '#FF8FC8',
+  blush: '#FFF0F6',
+  mist: '#FFE4F0',
+  ink: '#5A3A48',
   white: '#FFFFFF',
 } as const;

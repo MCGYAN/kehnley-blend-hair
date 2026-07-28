@@ -4,21 +4,21 @@
 @tailwind utilities;
 
 :root {
-  /* Hair Reigns GH, soft blush, rose & white (no hard black) */
-  --brand-plum: #6b5560;
-  --brand-burgundy: #8b5a6b;
-  --brand-rose-gold: #e3187d;
-  --brand-sage: #f2a0c4;
+  /* Kehney Blend Hair — hot pink & soft rose (no hard black) */
+  --brand-plum: #5a3a48;
+  --brand-burgundy: #c2185b;
+  --brand-rose-gold: #ff2d8a;
+  --brand-sage: #ff8fc8;
   --brand-cream: #fff8fb;
-  --brand-mocha: #6b5560;
-  --brand-latte: #fff0f7;
+  --brand-mocha: #5a3a48;
+  --brand-latte: #fff0f6;
   --brand-ivory: #fffbfe;
-  --brand-gold: var(--brand-rose-gold);
-  --brand-nude: #fad9e8;
-  --brand-warm-dark: #8b5a6b;
-  --brand-royal-gold: var(--brand-rose-gold);
-  --brand-deep-black: #6b5560;
-  --brand-champagne: #fce4ef;
+  --brand-gold: #ff2d8a;
+  --brand-nude: #ffd6e8;
+  --brand-warm-dark: #7a4e5c;
+  --brand-royal-gold: #ff2d8a;
+  --brand-deep-black: #5a3a48;
+  --brand-champagne: #ffe4f0;
 }
 
 /* ========================================
@@ -751,7 +751,7 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #FFF0F7 0%, #E3187D 55%, #FF4DA6 100%);
+  background: linear-gradient(135deg, #fff0f6 0%, #ff2d8a 50%, #ff8fc8 100%);
   animation: splashFadeOut 0.5s ease-out 1.5s forwards;
 }
 
@@ -912,11 +912,11 @@ nav[aria-label='Mobile navigation'],
   }
 
   .boutique-section-eyebrow {
-    @apply inline-block text-[10px] md:text-xs font-semibold tracking-[0.28em] uppercase text-brand-rose/70 mb-3;
+    @apply inline-block text-[10px] md:text-xs font-semibold tracking-[0.18em] sm:tracking-[0.24em] uppercase text-brand-rose/70 mb-2 sm:mb-3;
   }
 
   .boutique-section-title {
-    @apply font-serif text-3xl sm:text-4xl md:text-5xl text-brand-plum leading-tight;
+    @apply font-serif text-2xl sm:text-4xl md:text-5xl text-brand-plum leading-tight;
   }
 
   .boutique-btn-primary {

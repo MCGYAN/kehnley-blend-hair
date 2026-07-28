@@ -34,13 +34,13 @@ export default function PageHero({ title, subtitle, backgroundImage, eyebrow = S
       )}
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18 text-center z-10 flex flex-col items-center">
-        <span className="inline-flex items-center gap-3 bg-white/70 backdrop-blur-sm border border-brand-rose/15 rounded-full px-5 py-2 text-brand-rose text-[10px] md:text-xs tracking-[0.32em] uppercase font-semibold mb-5 animate-fade-in-up">
-          <span className="w-6 md:w-10 h-px bg-brand-rose/40" />
-          {eyebrow}
-          <span className="w-6 md:w-10 h-px bg-brand-rose/40" />
+        <span className="inline-flex items-center gap-2 sm:gap-3 bg-white/70 backdrop-blur-sm border border-brand-rose/15 rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-brand-rose text-[10px] md:text-xs tracking-[0.18em] sm:tracking-[0.24em] uppercase font-semibold mb-4 sm:mb-5 animate-fade-in-up max-w-[95%]">
+          <span className="hidden sm:block w-6 md:w-10 h-px bg-brand-rose/40 shrink-0" />
+          <span className="truncate">{eyebrow}</span>
+          <span className="hidden sm:block w-6 md:w-10 h-px bg-brand-rose/40 shrink-0" />
         </span>
 
-        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] text-brand-plum mb-4 md:mb-5 leading-[1.08] animate-fade-in-up animate-delay-100 px-2">
+        <h1 className="font-serif text-2xl sm:text-5xl lg:text-[3.5rem] text-brand-plum mb-3 sm:mb-5 leading-tight animate-fade-in-up animate-delay-100 px-1">
           {title}
         </h1>
 

@@ -1,6 +1,6 @@
-# YOUR_PROJECT_NAME
+# Kehney Blend Hair
 
-> YOUR_PROJECT_DESCRIPTION
+> Look expensive. Feel unstoppable. Affordable wigs and blend hair in Accra.
 
 ## Getting Started
 
